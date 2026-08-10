@@ -1,0 +1,15 @@
+table: sale_line_items
+description: >
+  One row per SKU per invoice. Grain is (invoice_id, sku_id).
+  This is the revenue fact table.
+synonyms: [sales, line items, transactions, billing lines]
+columns:
+  invoice_id:   {type: bigint, desc: "FK to invoices. Join here, never to stores directly."}
+  qty_units:    {type: int,    desc: "Bottles sold, NOT millilitres."}
+  unit_price:   {type: numeric, desc: "Actual selling price. May differ from products.mrp."}
+  discount_amt: {type: numeric, desc: "Rupee discount on the line. Subtract from line total."}
+gotchas:
+  - "Revenue = SUM(qty_units * unit_price - discount_amt)."
+  - "Always join to invoices and filter inv_status = 'P'. Void rows inflate revenue ~4%."
+  - "Held invoices ('H') are neither sales nor voids. Exclude unless specifically asked."
+  - "Never join this table to po_line_items on sku_id -- it fans out and multiplies revenue."

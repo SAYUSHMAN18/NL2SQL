@@ -1,0 +1,9 @@
+table: categories
+description: >
+  Liquor category lookup: whisky, beer, wine, rum, vodka, gin, brandy.
+synonyms: [category, liquor type, product type]
+columns:
+  category_id:   {type: int,  desc: "Primary key. Referenced by brands and excise_rates."}
+  category_name: {type: text, desc: "Lowercase category label, e.g. 'whisky'."}
+gotchas:
+  - "excise_rates keys off category_id directly (via categories), not via brands -- don't join through brands unless you also need brand-level filters."

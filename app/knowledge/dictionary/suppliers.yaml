@@ -1,0 +1,11 @@
+table: suppliers
+description: >
+  Vendor dimension for purchase_orders. Not connected to sale_line_items --
+  there is no lot/batch tracking linking a specific sale back to the PO it
+  arrived on.
+synonyms: [vendor, distributor]
+columns:
+  supplier_id:   {type: int,  desc: "Primary key."}
+  state:         {type: text, desc: "Supplier's home state, independent of the store(s) it ships to."}
+gotchas:
+  - "There is no way to trace a sold unit back to the purchase order it was received on -- don't join suppliers to sale_line_items."

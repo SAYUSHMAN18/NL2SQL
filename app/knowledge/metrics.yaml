@@ -1,0 +1,17 @@
+revenue:
+  sql: "SUM(sli.qty_units * sli.unit_price - sli.discount_amt)"
+  requires: [sale_line_items sli, invoices i]
+  filter: "i.inv_status = 'P'"
+  synonyms: [sales, turnover, topline, income]
+
+units_sold:
+  sql: "SUM(sli.qty_units)"
+  note: "Bottles. For volume use SUM(sli.qty_units * p.volume_ml) / 1000 as litres."
+
+aov:
+  sql: "revenue / COUNT(DISTINCT i.invoice_id)"
+  synonyms: [average order value, average bill]
+
+sell_through:
+  sql: "units_sold / (units_sold + current_inventory)"
+  note: "Percentage. Higher is better."

@@ -1,0 +1,14 @@
+table: products
+description: >
+  SKU dimension -- one row per sellable bottle size/label. Grain is sku_id,
+  not brand_id (a brand has many SKUs across volumes).
+synonyms: [sku, item, bottle, product]
+columns:
+  sku_id:     {type: int,     desc: "Primary key."}
+  brand_id:   {type: int,     desc: "FK to brands."}
+  volume_ml:  {type: int,     desc: "Bottle size in millilitres (180/375/750/1000). Use with qty_units for litre-volume questions."}
+  mrp:        {type: numeric, desc: "List price. NOT the actual selling price -- see sale_line_items.unit_price."}
+  is_listed:  {type: boolean, desc: "Whether the SKU is currently sellable. Delisted SKUs can still have historical sales."}
+gotchas:
+  - "mrp is never revenue. Revenue always comes from sale_line_items.unit_price minus discount_amt."
+  - "volume_ml * qty_units gives millilitres sold, divide by 1000 for litres."

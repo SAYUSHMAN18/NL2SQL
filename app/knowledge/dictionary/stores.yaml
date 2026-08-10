@@ -1,0 +1,12 @@
+table: stores
+description: >
+  One row per physical retail store. Dimension table for staff, inventory,
+  purchase_orders, and invoices.
+synonyms: [outlets, branches, shops, locations]
+columns:
+  store_id:   {type: int,  desc: "Primary key."}
+  state:      {type: text, desc: "Used to join excise_rates -- excise is set per state, not per store."}
+  is_active:  {type: boolean, desc: "Closed/inactive stores still have historical invoices; don't filter them out unless asked."}
+gotchas:
+  - "state on stores is the join key into excise_rates, not city."
+  - "is_active reflects current status only -- an inactive store can still have past revenue."

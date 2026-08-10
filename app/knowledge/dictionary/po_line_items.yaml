@@ -1,0 +1,8 @@
+table: po_line_items
+description: >
+  Line-level detail for a purchase order. Grain is (po_id, sku_id).
+synonyms: [PO lines, order lines]
+columns:
+  unit_cost: {type: numeric, desc: "What the store paid the supplier per bottle -- cost side, not selling price."}
+gotchas:
+  - "Never join this directly to sale_line_items on sku_id alone -- both are fact tables at different grains (per-PO vs per-invoice) and the join fans out, multiplying rows. Aggregate each side separately first, then join on sku_id."

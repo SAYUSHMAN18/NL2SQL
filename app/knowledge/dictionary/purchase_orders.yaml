@@ -1,0 +1,10 @@
+table: purchase_orders
+description: >
+  Header row for a store's order to a supplier. Line-level quantity/cost
+  lives in po_line_items.
+synonyms: [PO, order, purchase order]
+columns:
+  po_status: {type: char, desc: "'O' open, 'R' received, 'C' cancelled."}
+gotchas:
+  - "A 'C' cancelled PO never arrived -- exclude it from received-quantity or cost questions unless asked about cancellations specifically."
+  - "po_date is the order date, not the delivery date; there is no separate received-on date in this schema."

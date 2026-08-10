@@ -1,0 +1,11 @@
+table: brands
+description: >
+  Brand dimension. Each brand belongs to exactly one category.
+synonyms: [brand, label, manufacturer]
+columns:
+  brand_id:    {type: int,  desc: "Primary key. Referenced by products."}
+  category_id: {type: int,  desc: "FK to categories."}
+  origin:      {type: text, desc: "One of 'IMFL' (Indian Made Foreign Liquor), 'imported', 'country'."}
+  is_premium:  {type: boolean, desc: "Marketing flag, not price-derived -- don't infer this from mrp."}
+gotchas:
+  - "is_premium is a flag on the brand, independent of price -- a premium brand can still have a cheap SKU."

@@ -1,0 +1,10 @@
+table: staff
+description: >
+  Employee dimension, one row per staff member, scoped to a single store.
+synonyms: [employee, cashier, worker]
+columns:
+  staff_id:  {type: int,  desc: "Primary key. Referenced by invoices.staff_id (who rang up the sale)."}
+  store_id:  {type: int,  desc: "FK to stores. A staff member belongs to exactly one store."}
+  role:      {type: text, desc: "'cashier', 'manager', or 'stock'."}
+gotchas:
+  - "Filter role = 'cashier' for questions about who processed sales; 'manager'/'stock' staff can still appear on invoices.staff_id in this synthetic data, so don't assume only cashiers ring up sales unless the question asks specifically."

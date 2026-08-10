@@ -1,0 +1,13 @@
+table: invoices
+description: >
+  Header row for a customer transaction. Line-level items are in
+  sale_line_items. This is the table that carries inv_status.
+synonyms: [bill, receipt, transaction, order]
+columns:
+  invoice_ts:   {type: timestamptz, desc: "When the sale happened. Use for all date filtering/grouping."}
+  payment_mode: {type: text, desc: "'cash', 'upi', or 'card'."}
+  inv_status:   {type: char, desc: "'P' posted (real sale), 'V' void, 'H' held. Only three values."}
+gotchas:
+  - "inv_status = 'P' is required for any revenue/sales question. 'V' void invoices still have line items and will inflate totals ~4% if not excluded."
+  - "'H' held is neither a completed sale nor a void -- it's an in-progress transaction. Exclude it from revenue too unless the question is specifically about held invoices."
+  - "Always filter on invoice_ts, never on a derived/cached date elsewhere."

@@ -1,0 +1,12 @@
+table: excise_rates
+description: >
+  Slowly-changing dimension: the excise tax rate per (state, category)
+  changes over time. Not a snapshot -- multiple rows can exist for the same
+  state/category with different effective_from dates.
+synonyms: [tax rate, duty, excise]
+columns:
+  effective_from: {type: date,    desc: "Date this rate started applying. Multiple rows per (state, category) as rates change."}
+  rate_pct:       {type: numeric, desc: "Percentage excise rate."}
+gotchas:
+  - "To find the rate that applied to a specific invoice, pick the row with the latest effective_from that is <= the invoice date, per (state, category_id). A plain join without that filter double-counts or picks an arbitrary rate."
+  - "category_id here matches categories directly, not brands.category_id -- join through brands to get from a product to its category, then to excise_rates."

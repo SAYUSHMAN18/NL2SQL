@@ -1,0 +1,12 @@
+table: inventory
+description: >
+  Current on-hand stock. One row per (store_id, sku_id) that the store
+  carries -- not every store carries every SKU, so this is not a full
+  cross join of stores x products.
+synonyms: [stock, on-hand, stock level]
+columns:
+  qty_units:      {type: int, desc: "Current bottles on hand, as of updated_at."}
+  reorder_level:  {type: int, desc: "Threshold below which the SKU needs restocking."}
+gotchas:
+  - "This is a point-in-time snapshot (updated_at), not a history -- there is no daily inventory time series."
+  - "Absence of a (store_id, sku_id) row means the store doesn't stock that SKU, not zero stock."
